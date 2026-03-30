@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NABALOUM Emile — Data Management & Power BI</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark: #050E1A;
+  --navy: #0A1628;
+  --blue: #0078D4;
+  --blue-lt: #2B9BF4;
+  --teal: #00B4D8;
+  --gold: #E8A630;
+  --white: #F0F6FF;
+  --gray: #8BA0B8;
+  --card: #0D1F35;
+  --border: rgba(0,120,212,0.2);
+  --border-teal: rgba(0,180,216,0.25);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--dark); color:var(--white); font-family:'Inter',sans-serif; line-height:1.6; }
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:.4;
+}
+
+/* ── GRID BG ── */
+body::after {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image: linear-gradient(rgba(0,120,212,0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0,120,212,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.wrap { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:0 24px; }
+
+/* ── HERO ── */
+.hero {
+  padding: 80px 0 60px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-tag {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--teal);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: rgba(0,180,216,0.08);
+  border: 1px solid rgba(0,180,216,0.2);
+  padding: 6px 14px;
+  border-radius: 2px;
+  margin-bottom: 28px;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.hero h1 span { color: var(--blue-lt); }
+.hero .subtitle {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.hero .bio {
+  max-width: 680px;
+  font-size: 15px;
+  color: var(--gray);
+  line-height: 1.75;
+  margin-bottom: 32px;
+}
+.hero-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.contact-pill {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: var(--blue-lt);
+  background: rgba(0,120,212,0.08);
+  border: 1px solid rgba(0,120,212,0.2);
+  padding: 7px 14px;
+  border-radius: 2px;
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 16px;
+  max-width: 680px;
+}
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 18px 16px;
+  border-radius: 4px;
+  text-align: center;
+}
+.kpi-card .val {
+  font-family: 'Space Mono', monospace;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.kpi-card .lbl {
+  font-size: 11px;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ── NAV ── */
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,14,26,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto; padding: 0 24px;
+  display: flex; gap: 24px; align-items: center;
+  font-family: 'Space Mono', monospace; font-size: 12px;
+}
+.nav-inner a { color: var(--gray); text-decoration: none; letter-spacing: 1px; transition: color .2s; }
+.nav-inner a:hover { color: var(--teal); }
+.nav-logo { color: var(--white) !important; font-weight: 700; margin-right: auto; }
+
+/* ── SECTION ── */
+section { padding: 70px 0; border-bottom: 1px solid var(--border); }
+.sec-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--teal);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.sec-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 48px;
+  letter-spacing: -0.5px;
+}
+
+/* ── SKILLS GRID ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.skill-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px;
+  transition: border-color .2s, transform .2s;
+}
+.skill-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+.skill-icon { font-size: 24px; margin-bottom: 12px; }
+.skill-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--blue-lt);
+  background: rgba(0,120,212,0.1);
+  border: 1px solid rgba(0,120,212,0.15);
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+/* ── PROJECTS ── */
+.projects-list { display: flex; flex-direction: column; gap: 24px; }
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 28px 28px 24px;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 20px;
+  transition: border-color .2s;
+}
+.project-card:hover { border-color: var(--blue-lt); }
+.proj-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 32px;
+  font-weight: 700;
+  color: rgba(0,120,212,0.25);
+  line-height: 1;
+  padding-top: 4px;
+}
+.proj-content {}
+.proj-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.proj-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--white);
+  flex: 1;
+}
+.proj-status {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.status-done { background: rgba(0,180,0,0.12); color: #5CDB5C; border: 1px solid rgba(0,180,0,0.2); }
+.status-acm  { background: rgba(232,166,48,0.12); color: var(--gold); border: 1px solid rgba(232,166,48,0.2); }
+.proj-desc {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.proj-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.tech-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: rgba(0,120,212,0.1);
+  color: var(--blue-lt);
+  border: 1px solid rgba(0,120,212,0.15);
+}
+.proj-link-row { display: flex; align-items: center; gap: 10px; }
+.proj-link-label { font-size: 12px; color: var(--gray); font-family: 'Space Mono', monospace; }
+.proj-link-input {
+  flex: 1; max-width: 400px;
+  background: rgba(0,120,212,0.06);
+  border: 1px solid rgba(0,120,212,0.18);
+  border-radius: 3px;
+  padding: 7px 12px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--teal);
+  outline: none;
+}
+.proj-link-input::placeholder { color: rgba(0,180,216,0.3); }
+.proj-link-input:focus { border-color: var(--teal); }
+
+/* ── EXPERIENCE ── */
+.exp-list { display: flex; flex-direction: column; gap: 0; }
+.exp-item {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(0,120,212,0.1);
+}
+.exp-item:last-child { border-bottom: none; }
+.exp-date {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--teal);
+  padding-top: 3px;
+  line-height: 1.5;
+}
+.exp-org { font-size: 12px; color: var(--gray); margin-top: 4px; }
+.exp-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.exp-desc { font-size: 13.5px; color: var(--gray); line-height: 1.7; }
+.exp-kpi {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  background: rgba(232,166,48,0.08);
+  border: 1px solid rgba(232,166,48,0.15);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+/* ── EDUCATION & PUB ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media(max-width:680px){ .two-col { grid-template-columns:1fr; } .exp-item { grid-template-columns:1fr; } }
+.info-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px;
+}
+.info-card .label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--teal);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.info-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.info-card p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+/* ── CONTACT ── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.contact-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px;
+}
+.contact-item .c-label { font-size: 11px; color: var(--gray); font-family:'Space Mono',monospace; margin-bottom: 6px; text-transform:uppercase; letter-spacing:1px; }
+.contact-item .c-val { font-size: 14px; color: var(--white); word-break: break-all; }
+.contact-item .c-val a { color: var(--teal); text-decoration: none; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 40px 0;
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--gray);
+  border-top: 1px solid var(--border);
+}
+footer span { color: var(--blue-lt); }
+
+/* ── SCAN LINE ── */
+@keyframes scan { 0%{top:0} 100%{top:100%} }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">NABALOUM.E</a>
+    <a href="#skills">Compétences</a>
+    <a href="#projects">Projets</a>
+    <a href="#experience">Expérience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-tag">Portfolio #1 — Data Management & Power BI / BI</div>
+    <h1>NABALOUM<br><span>Emile</span></h1>
+    <div class="subtitle">Data Manager · Power BI Specialist · BI Developer</div>
+    <p class="bio">
+      Spécialiste en gestion de données et Business Intelligence avec 5+ ans d'expérience dans des environnements humanitaires complexes (IRC, USAID, UNICEF, OCHA). Expert Power BI (DAX avancé, Power Query, RLS), pipelines ETL automatisés et entrepôts de données multi-sources. Publication académique ACM NLPIR 2023 (citée Springer 2025).
+    </p>
+    <div class="hero-contacts">
+      <span class="contact-pill">emi.nabaloum@gmail.com</span>
+      <span class="contact-pill">+226 67 07 82 76</span>
+      <span class="contact-pill">Ouagadougou, BF</span>
+      <span class="contact-pill">Disponible immédiatement</span>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="val">5+</div><div class="lbl">Ans expérience</div></div>
+      <div class="kpi-card"><div class="val">52</div><div class="lbl">Mesures DAX</div></div>
+      <div class="kpi-card"><div class="val">–40%</div><div class="lbl">Temps reporting</div></div>
+      <div class="kpi-card"><div class="val">7</div><div class="lbl">Organisations</div></div>
+      <div class="kpi-card"><div class="val">8</div><div class="lbl">Projets portfolio</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-label">Stack technique</div>
+    <div class="sec-title">Compétences clés</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Power BI — DAX & Power Query</div>
+        <div class="skill-tags">
+          <span class="tag">DAX avancé</span><span class="tag">CALCULATE</span><span class="tag">RANKX</span>
+          <span class="tag">Time Intelligence</span><span class="tag">RLS dynamique</span>
+          <span class="tag">Power Query M</span><span class="tag">Dataflows</span>
+          <span class="tag">Power BI Service</span><span class="tag">Drill-through</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🗄️</div>
+        <div class="skill-name">Bases de données & SQL</div>
+        <div class="skill-tags">
+          <span class="tag">SQL</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span>
+          <span class="tag">SQLite</span><span class="tag">MS Access</span><span class="tag">Requêtes complexes</span>
+          <span class="tag">Vues & procédures</span><span class="tag">Modélisation étoile</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">ETL & Automatisation</div>
+        <div class="skill-tags">
+          <span class="tag">Python ETL</span><span class="tag">Power Automate</span>
+          <span class="tag">API REST</span><span class="tag">SharePoint API</span>
+          <span class="tag">Parquet</span><span class="tag">Excel VBA</span><span class="tag">Pipelines</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">☁️</div>
+        <div class="skill-name">Microsoft 365 & Azure</div>
+        <div class="skill-tags">
+          <span class="tag">SharePoint Online</span><span class="tag">Teams</span>
+          <span class="tag">Power Apps</span><span class="tag">Azure SQL</span>
+          <span class="tag">OneDrive</span><span class="tag">Power BI Gateway</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔢</div>
+        <div class="skill-name">Analyse statistique</div>
+        <div class="skill-tags">
+          <span class="tag">R (tidyverse)</span><span class="tag">Python (pandas)</span>
+          <span class="tag">STATA</span><span class="tag">SPSS</span><span class="tag">Tableau</span>
+          <span class="tag">Excel avancé</span><span class="tag">ggplot2</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📡</div>
+        <div class="skill-name">Collecte de données</div>
+        <div class="skill-tags">
+          <span class="tag">KoboToolbox</span><span class="tag">ODK/XLSForm</span>
+          <span class="tag">CommCare</span><span class="tag">SurveyCTO</span>
+          <span class="tag">Fulcrum</span><span class="tag">NetSIGL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-label">Portfolio GitHub</div>
+    <div class="sec-title">8 Projets — Preuves réelles</div>
+    <div class="projects-list">
+
+      <div class="project-card">
+        <div class="proj-num">01</div>
+        <div class="proj-content">
+          <div class="proj-header">
+            <div class="proj-title">Power BI Humanitarian KPI Tracker</div>
+            <span class="proj-status status-done">✓ COMPLET</span>
+          </div>
+          <p class="proj-desc">Tableau de bord Power BI complet simulant le monitoring d'un programme humanitaire multi-pays. 52 mesures DAX avancées (CALCULATE, RANKX, Time Intelligence, RLS dynamique), Power Query multi-sources (Excel + SharePoint + API fictive), 6 pages dashboard, rapport automatisé PDF. Données réelles : 800 bénéficiaires, 300 activités, 80 flux de financement, 150 incidents.</p>
+          <div class="proj-tech">
+            <span class="tech-badge">Power BI</span><span class="tech-badge">DAX avancé</span>
+            <span class="tech-badge">Power Query M</span><span class="tech-badge">RLS</span>
+            <span class="tech-badge">Excel</span><span class="tech-badge">SharePoint</span>
+          </div>
+          <div class="proj-link-row">
+            <span class="proj-link-label">GitHub →</span>
+            <input class="proj-link-input" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p1-powerbi" />
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-num">02</div>
+        <div class="proj-content">
+          <div class="proj-header">
+            <div class="proj-title">Python ETL Pipeline — Multi-sources Humanitarian</div>
+            <span class="proj-status status-done">✓ 26/26 TESTS</span>
+          </div>
+          <p class="proj-desc">Pipeline ETL Python complet ingérant 3 sources hétérogènes (KoboToolbox REST API v2, SharePoint Excel, CommCare CSV). Transformation, DQA, déduplication, masquage PII, chargement multi-destinations (SQLite, Excel, JSON, CSV). 26 tests unitaires — 26/26 passés. Architecture documentée. Résultats réels : 500 enregistrements nettoyés sur 985 bruts.</p>
+          <div class="proj-tech">
+            <span class="tech-badge">Python</span><span class="tech-badge">pandas</span>
+            <span class="tech-badge">SQLite</span><span class="tech-badge">API REST</span>
+            <span class="tech-badge">ETL</span><span class="tech-badge">Tests unitaires</span>
+          </div>
+          <div class="proj-link-row">
+            <span class="proj-link-label">GitHub →</span>
+            <input class="proj-link-input" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p2-python-etl" />
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-num">03</div>
+        <div class="proj-content">
+          <div class="proj-header">
+            <div class="proj-title">MEAL Dashboard R/Python — Analyse statistique</div>
+            <span class="proj-status status-done">✓ 13 FIGURES</span>
+          </div>
+          <p class="proj-desc">Dashboard d'analyse MEAL complet avec R (tidyverse, broom, ggplot2) et Python (matplotlib, seaborn). 4 datasets (480 indicateurs, 1200 bénéficiaires, 800 dépistages nutrition, 400 feedbacks). 4 tests statistiques significatifs (Chi², ANOVA, Régression linéaire, Kruskal-Wallis). 13 figures publication-quality. KPIs : taux d'achievement 78.3%, SAM 30.9%.</p>
+          <div class="proj-tech">
+            <span class="tech-badge">R</span><span class="tech-badge">ggplot2</span>
+            <span class="tech-badge">tidyverse</span><span class="tech-badge">Python</span>
+            <span class="tech-badge">matplotlib</span><span class="tech-badge">Statistiques</span>
+          </div>
+          <div class="proj-link-row">
+            <span class="proj-link-label">GitHub →</span>
+            <input class="proj-link-input" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p3-meal-r" />
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-num">04</div>
+        <div class="proj-content">
+          <div class="proj-header">
+            <div class="proj-title">GIS Story Map — Crise humanitaire Sahel</div>
+            <span class="proj-status status-done">✓ GITHUB PAGES</span>
+          </div>
+          <p class="proj-desc">Application cartographique interactive HTML/Leaflet.js (93 KB, zéro serveur). 4 couches GeoJSON : bulles IDP proportionnelles, choroplèthe need score, flux déplacement, 180 incidents sécurité. Sidebar 3 onglets, basemap switcher, popups cliquables. KPIs : 3.27M IDPs, 2.79M bénéficiaires, 3 régions critiques. Déployable directement sur GitHub Pages.</p>
+          <div class="proj-tech">
+            <span class="tech-badge">Leaflet.js</span><span class="tech-badge">GeoJSON</span>
+            <span class="tech-badge">Python (geopandas)</span><span class="tech-badge">QGIS</span>
+            <span class="tech-badge">HTML/CSS</span><span class="tech-badge">GitHub Pages</span>
+          </div>
+          <div class="proj-link-row">
+            <span class="proj-link-label">GitHub →</span>
+            <input class="proj-link-input" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p4-gis" />
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-num">05</div>
+        <div class="proj-content">
+          <div class="proj-header">
+            <div class="proj-title">KoboToolbox → Power BI Live Pipeline</div>
+            <span class="proj-status status-done">✓ 36/36 TESTS</span>
+          </div>
+          <p class="proj-desc">Pipeline complet KoboToolbox REST API v2 → Power BI. XLSForm production (formulaire nutrition WASH bilingue FR/EN, 44 champs, 41 choix). ETL Python (extract, flatten, DQA, enrich). 47 mesures DAX. Power Query M Method A (live API) + B (local CSV). 36 tests unitaires passés. 583 enregistrements propres sur 626 bruts.</p>
+          <div class="proj-tech">
+            <span class="tech-badge">KoboToolbox API</span><span class="tech-badge">Power BI</span>
+            <span class="tech-badge">DAX</span><span class="tech-badge">Power Query M</span>
+            <span class="tech-badge">Python</span><span class="tech-badge">XLSForm</span>
+          </div>
+          <div class="proj-link-row">
+            <span class="proj-link-label">GitHub →</span>
+            <input class="proj-link-input" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p5-kobo-powerbi" />
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-num">06</div>
+        <div class="proj-content">
+          <div class="proj-header">
+            <div class="proj-title">Telecom CDR Analysis — Machine Learning</div>
+            <span class="proj-status status-done">✓ AUC 0.941</span>
+          </div>
+          <p class="proj-desc">Pipeline ML complet sur données CDR télécom (8000 records, 500 abonnés, 40 tours — contexte Burkina Faso). Feature engineering 26 variables. K-Means segmentation (K=4 clusters). Random Forest churn prediction : AUC-ROC 0.941, F1 0.916, CV AUC 0.943 ±0.025. Isolation Forest anomaly detection (3%). 7 figures publication-quality. 38 tests unitaires passés.</p>
+          <div class="proj-tech">
+            <span class="tech-badge">Python</span><span class="tech-badge">scikit-learn</span>
+            <span class="tech-badge">K-Means</span><span class="tech-badge">Random Forest</span>
+            <span class="tech-badge">pandas</span><span class="tech-badge">matplotlib</span>
+          </div>
+          <div class="proj-link-row">
+            <span class="proj-link-label">GitHub →</span>
+            <input class="proj-link-input" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p6-telecom-ml" />
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-num">07</div>
+        <div class="proj-content">
+          <div class="proj-header">
+            <div class="proj-title">M365 Automated Reporting System</div>
+            <span class="proj-status status-done">✓ 11 SECONDES</span>
+          </div>
+          <p class="proj-desc">Système de reporting automatisé complet M365 : Power Automate (3 flows : mensuel, KoboToolbox webhook, DQA hebdo) + Excel VBA (9 étapes : refresh → DQA → KPIs → rapport → charts → PDF → email). Rapport Excel 5 feuilles généré en 11 secondes. Réduction 40% du temps de reporting validée en production (AUXFIN, SPONG/OCHA).</p>
+          <div class="proj-tech">
+            <span class="tech-badge">Power Automate</span><span class="tech-badge">Excel VBA</span>
+            <span class="tech-badge">SharePoint</span><span class="tech-badge">Outlook</span>
+            <span class="tech-badge">Teams</span><span class="tech-badge">Power BI Service</span>
+          </div>
+          <div class="proj-link-row">
+            <span class="proj-link-label">GitHub →</span>
+            <input class="proj-link-input" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p7-m365-automate" />
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-num">08</div>
+        <div class="proj-content">
+          <div class="proj-header">
+            <div class="proj-title">Dioula Speech Recognition — NLP / Deep Learning</div>
+            <span class="proj-status status-acm">★ PUBLIÉ ACM 2023</span>
+          </div>
+          <p class="proj-desc">Modèle de reconnaissance vocale pour le Dioula, langue sous-dotée du Burkina Faso. Data augmentation (bruit, pitch shifting, time stretching) portant la précision de 51% à 96%. Pipeline NLP complet : collecte audio → preprocessing → TensorFlow → évaluation. Publié ACM NLPIR 2023, pp.111-118, DOI: 10.1145/3639233.3639345. Cité par Traoré G. et al. (Springer, 2025).</p>
+          <div class="proj-tech">
+            <span class="tech-badge">Python</span><span class="tech-badge">TensorFlow</span>
+            <span class="tech-badge">NLP</span><span class="tech-badge">Deep Learning</span>
+            <span class="tech-badge">Data Augmentation</span><span class="tech-badge">ACM</span>
+          </div>
+          <div class="proj-link-row">
+            <span class="proj-link-label">GitHub →</span>
+            <input class="proj-link-input" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p8-dioula-nlp" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-label">Parcours</div>
+    <div class="sec-title">Expérience professionnelle</div>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-date">Juillet 2025<br>→ Aujourd'hui</div>
+          <div class="exp-org">AUXFIN Burkina Faso</div>
+        </div>
+        <div>
+          <div class="exp-title">Data Manager / BI Developer — Power BI & ETL Lead</div>
+          <div class="exp-desc">Conception et maintenance des pipelines ETL Python (3 sources, SQLite, Parquet). Développement de 5 dashboards Power BI (DAX avancé, RLS, time intelligence). Intégration APIs REST (KoboToolbox v2, SharePoint). Automatisation M365 (Power Automate, 3 flows). DQA/RDQA, backup/restore des bases de données.</div>
+          <span class="exp-kpi">–40% temps de reporting · 5 dashboards Power BI</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-date">Juillet 2024<br>→ Juin 2025</div>
+          <div class="exp-org">SPONG — UNICEF/OCHA</div>
+        </div>
+        <div>
+          <div class="exp-title">Information Manager / BI Developer</div>
+          <div class="exp-desc">Coordination et suivi de 290+ partenaires multisectoriels. Développement SQL (requêtes, vues, jointures). Dashboards Power BI adoptés par OCHA BF pour la planification d'urgence. Coordination humanitaire (OCHA, INSO, GCORR-RRM). Cartographie QGIS des zones de conflit et déplacement.</div>
+          <span class="exp-kpi">Dashboards adoptés par OCHA BF · 290+ partenaires</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-date">Déc. 2024<br>→ Févr. 2025</div>
+          <div class="exp-org">MSI / USAID — Sahel MRCS</div>
+        </div>
+        <div>
+          <div class="exp-title">Spécialiste MEAL / Data Analyst (TPM)</div>
+          <div class="exp-desc">Monitoring de 3 programmes USAID (PSM, ISH, PREPARE). Méthodologies d'échantillonnage SMART. Administration des plateformes Fulcrum, ODK, CommCare, NetSIGL, REV. Analyses trimestrielles de conformité. Rapports quantitatifs USAID.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-date">Oct. 2023<br>→ Juin 2024</div>
+          <div class="exp-org">IRC — International Rescue Committee</div>
+        </div>
+        <div>
+          <div class="exp-title">Assistant MEAL — Data Analyst (NORAD, GFFO, BHA)</div>
+          <div class="exp-desc">Conception des outils S&E sur 3 projets multisectoriels. Harmonisation IPTT, DQA/RDQA. Formation de 40+ agents terrain. Visualisations géospatiales (QGIS, ArcMap). Supervision KoboToolbox/ODK/CommCare.</div>
+          <span class="exp-kpi">40+ agents formés · 3 projets simultanés</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & PUB -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-label">Formation & recherche</div>
+    <div class="sec-title">Diplômes & Publication</div>
+    <div class="two-col">
+      <div class="info-card">
+        <div class="label">Diplômes</div>
+        <h3>Master — Systèmes d'Information & Aide à la Décision</h3>
+        <p>École Supérieure d'Informatique (ESI) — Université NAZI BONI, Burkina Faso<br>Data Analytics · BI · Modélisation · Systèmes décisionnels</p>
+        <br>
+        <h3>Licence — Statistique & Informatique Appliquée à l'Économie</h3>
+        <p>Centre Universitaire Polytechnique de Kaya (CUP/K), Burkina Faso</p>
+      </div>
+      <div class="info-card">
+        <div class="label">Publication ACM — Peer-reviewed</div>
+        <h3>Deploying a Speech Recognition Model for Under-Resourced Languages</h3>
+        <p>
+          Ouedraogo I., Some B.M.J., Keita Z.C.O., <strong style="color:var(--teal)">Nabaloum E.</strong> et al.<br>
+          <em>ACM NLPIR 2023, pp.111-118</em><br>
+          DOI: 10.1145/3639233.3639345<br>
+          Précision 51%→96% via data augmentation · Dioula NLP<br>
+          <strong style="color:var(--gold)">Cité : Traoré G. et al. (Springer, 2025)</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-label">Me contacter</div>
+    <div class="sec-title">Contact & coordonnées</div>
+    <div class="contact-grid">
+      <div class="contact-item"><div class="c-label">Email</div><div class="c-val"><a href="mailto:emi.nabaloum@gmail.com">emi.nabaloum@gmail.com</a></div></div>
+      <div class="contact-item"><div class="c-label">Téléphone</div><div class="c-val">+226 67 07 82 76</div></div>
+      <div class="contact-item"><div class="c-label">WhatsApp</div><div class="c-val">+226 61 54 19 74</div></div>
+      <div class="contact-item"><div class="c-label">Localisation</div><div class="c-val">Ouagadougou, Burkina Faso</div></div>
+      <div class="contact-item"><div class="c-label">GitHub</div><div class="c-val"><a href="https://github.com/nabaloum-emile" target="_blank">github.com/nabaloum-emile</a></div></div>
+      <div class="contact-item"><div class="c-label">Disponibilité</div><div class="c-val" style="color:var(--teal)">Immédiate — Remote / Terrain</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>NABALOUM Emile — <span>Data Management & Power BI Portfolio</span> — emi.nabaloum@gmail.com</p>
+    <p style="margin-top:8px;font-size:10px;opacity:.5">MSc SI & Aide à la Décision · ACM NLPIR 2023 · Ouagadougou, Burkina Faso</p>
+  </div>
+</footer>
+
+</body>
+</html>

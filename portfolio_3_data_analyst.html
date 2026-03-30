@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NABALOUM Emile — Data Analyst Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF8;
+  --dark: #1A1410;
+  --slate: #2A3A4A;
+  --amber: #C27C2A;
+  --amber-lt: #E8A63A;
+  --coral: #B94A3C;
+  --teal: #1A6B5C;
+  --teal-lt: #2A9E80;
+  --card: #FFFFFF;
+  --border: rgba(42,58,74,0.1);
+  --text: #2A3A4A;
+  --muted: #6B7A8A;
+  --tagbg: rgba(42,58,74,0.06);
+  --tagbd: rgba(42,58,74,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;line-height:1.65;}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+/* ── HERO ── */
+.hero{padding:80px 0 64px;}
+.hero-top{display:flex;gap:48px;align-items:flex-start;margin-bottom:56px;}
+@media(max-width:700px){.hero-top{flex-direction:column;gap:24px;}}
+.hero-left{flex:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:#F0EDE8;border-radius:4px;padding:6px 14px;margin-bottom:28px;}
+.hero-tag-dot{width:8px;height:8px;background:var(--amber);border-radius:50%;}
+.hero-tag span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);letter-spacing:1.5px;text-transform:uppercase;}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(44px,6vw,80px);font-weight:900;line-height:1.0;color:var(--dark);letter-spacing:-2px;margin-bottom:16px;}
+.hero h1 .line2{color:var(--amber);font-style:italic;}
+.hero-sub{font-size:18px;font-weight:300;color:var(--slate);margin-bottom:20px;}
+.hero-bio{font-size:15px;color:var(--muted);line-height:1.75;max-width:560px;}
+.hero-right{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:280px;}
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;text-align:center;}
+.stat-val{font-family:'Fraunces',serif;font-size:36px;font-weight:700;color:var(--dark);line-height:1;margin-bottom:4px;}
+.stat-val.amber{color:var(--amber);}
+.stat-val.teal{color:var(--teal);}
+.stat-val.coral{color:var(--coral);}
+.stat-lbl{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px;}
+.contacts-row{display:flex;flex-wrap:wrap;gap:10px;}
+.ctag{display:inline-flex;align-items:center;gap:6px;background:var(--tagbg);border:1px solid var(--tagbd);border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--slate);}
+
+/* ── NAV ── */
+.nav-bar{background:var(--dark);padding:14px 0;position:sticky;top:0;z-index:100;}
+.nav-inner{max-width:1080px;margin:0 auto;padding:0 28px;display:flex;gap:28px;align-items:center;}
+.nav-logo{font-family:'Fraunces',serif;font-size:15px;color:white;margin-right:auto;}
+.nav-inner a{font-size:12px;color:rgba(255,255,255,0.5);text-decoration:none;transition:color .2s;font-family:'JetBrains Mono',monospace;letter-spacing:.5px;}
+.nav-inner a:hover{color:var(--amber-lt);}
+
+/* ── SECTION ── */
+section{padding:70px 0;border-bottom:1px solid var(--border);}
+.sec-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;}
+.sec-title{font-family:'Fraunces',serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;color:var(--dark);margin-bottom:48px;letter-spacing:-0.5px;}
+
+/* ── ANALYSIS DOMAINS ── */
+.domains-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:700px){.domains-grid{grid-template-columns:1fr;}}
+.domain-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:24px;border-top:3px solid transparent;}
+.dc-amber{border-top-color:var(--amber);}
+.dc-teal{border-top-color:var(--teal);}
+.dc-coral{border-top-color:var(--coral);}
+.domain-icon{font-size:28px;margin-bottom:14px;}
+.domain-name{font-family:'Fraunces',serif;font-size:17px;font-weight:700;color:var(--dark);margin-bottom:10px;}
+.domain-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:14px;}
+.domain-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.dtag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--slate);background:var(--tagbg);border:1px solid var(--tagbd);padding:3px 8px;border-radius:3px;}
+
+/* ── PROJECTS ── */
+.proj-list{display:flex;flex-direction:column;gap:20px;}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:28px;display:grid;grid-template-columns:64px 1fr;gap:20px;}
+.proj-card:hover{border-color:var(--amber);box-shadow:0 2px 16px rgba(194,124,42,0.08);}
+.pn{font-family:'Fraunces',serif;font-size:40px;font-weight:900;color:rgba(42,58,74,0.1);line-height:1;padding-top:2px;}
+.ph{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;flex-wrap:wrap;}
+.pt{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--dark);flex:1;}
+.pb{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 10px;border-radius:20px;white-space:nowrap;}
+.pb-ok{background:rgba(26,107,92,0.1);color:var(--teal);border:1px solid rgba(26,107,92,0.2);}
+.pb-acm{background:rgba(194,124,42,0.1);color:var(--amber);border:1px solid rgba(194,124,42,0.2);}
+.pd{font-size:13.5px;color:var(--muted);line-height:1.72;margin-bottom:14px;}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.ptag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--slate);background:var(--tagbg);border:1px solid var(--tagbd);padding:3px 8px;border-radius:3px;}
+.plr{display:flex;align-items:center;gap:10px;}
+.pll{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);}
+.pli{flex:1;max-width:420px;background:rgba(42,58,74,0.04);border:1px solid rgba(42,58,74,0.12);border-radius:4px;padding:7px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);outline:none;}
+.pli::placeholder{color:rgba(194,124,42,0.25);}
+.pli:focus{border-color:var(--amber);}
+
+/* ── EXP ── */
+.exp-timeline{display:flex;flex-direction:column;gap:0;}
+.ei{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--border);}
+.ei:last-child{border-bottom:none;}
+.ed{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);line-height:1.5;padding-top:2px;}
+.eo{font-size:11.5px;color:var(--muted);margin-top:4px;}
+.et{font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:var(--dark);margin-bottom:6px;}
+.edesc{font-size:13.5px;color:var(--muted);line-height:1.7;}
+.ekpi{display:inline-block;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--teal-lt);background:rgba(26,107,92,0.07);border:1px solid rgba(26,107,92,0.12);padding:4px 10px;border-radius:3px;}
+
+/* ── INFO ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:680px){.two-col{grid-template-columns:1fr;}.ei{grid-template-columns:1fr;}}
+.icard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:24px;}
+.icard-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.icard h3{font-family:'Fraunces',serif;font-size:15px;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.icard p{font-size:13px;color:var(--muted);line-height:1.65;}
+
+/* ── CONTACT ── */
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+.ci{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px;}
+.ci-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.ci-val{font-size:14px;color:var(--dark);}
+.ci-val a{color:var(--teal);text-decoration:none;}
+
+footer{padding:36px 0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);border-top:1px solid var(--border);}
+footer span{color:var(--amber);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="hero-left">
+        <div class="hero-tag"><div class="hero-tag-dot"></div><span>Portfolio #3 — Data Analyst</span></div>
+        <h1>NABALOUM<br><span class="line2">Emile.</span></h1>
+        <div class="hero-sub">Data Analyst · Statistical Analysis · Visualisation · Insights</div>
+        <p class="hero-bio">Data Analyst avec 5+ ans d'expérience transformant des données brutes en insights actionnables pour des organisations humanitaires et de développement (IRC, USAID, UNICEF, OCHA). Maîtrise de l'analyse statistique (R, Python, STATA, SPSS), de la visualisation (Power BI, ggplot2, QGIS) et de l'inférence causale. Publication ACM NLPIR 2023 (citée Springer 2025).</p>
+      </div>
+      <div class="hero-right">
+        <div class="stat-box"><div class="stat-val amber">5+</div><div class="stat-lbl">Ans terrain</div></div>
+        <div class="stat-box"><div class="stat-val teal">0.94</div><div class="stat-lbl">AUC-ROC ML</div></div>
+        <div class="stat-box"><div class="stat-val coral">96%</div><div class="stat-lbl">Précision NLP</div></div>
+        <div class="stat-box"><div class="stat-val amber">26</div><div class="stat-lbl">Tests unitaires</div></div>
+      </div>
+    </div>
+    <div class="contacts-row">
+      <span class="ctag">emi.nabaloum@gmail.com</span>
+      <span class="ctag">+226 67 07 82 76</span>
+      <span class="ctag">Ouagadougou, BF</span>
+      <span class="ctag">github.com/nabaloum-emile</span>
+      <span class="ctag">Disponible immédiatement</span>
+    </div>
+  </div>
+</div>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <span class="nav-logo">NABALOUM.E</span>
+    <a href="#domains">Domaines</a>
+    <a href="#projets">Projets</a>
+    <a href="#exp">Expérience</a>
+    <a href="#formation">Formation</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- DOMAINS -->
+<section id="domains">
+  <div class="wrap">
+    <div class="sec-eyebrow">Expertises analytiques</div>
+    <div class="sec-title">Domaines d'analyse</div>
+    <div class="domains-grid">
+      <div class="domain-card dc-amber">
+        <div class="domain-icon">📈</div>
+        <div class="domain-name">Analyse statistique</div>
+        <div class="domain-desc">Statistiques descriptives et inférentielles, modélisation économétrique, régression, tests d'hypothèses, analyses de séries temporelles. DiD, RDD, PSM pour l'évaluation d'impact.</div>
+        <div class="domain-tags"><span class="dtag">R (fixest, rdrobust)</span><span class="dtag">STATA</span><span class="dtag">Python (scipy)</span><span class="dtag">SPSS</span><span class="dtag">Inférence causale</span></div>
+      </div>
+      <div class="domain-card dc-teal">
+        <div class="domain-icon">🗺️</div>
+        <div class="domain-name">Analyse géospatiale</div>
+        <div class="domain-desc">Cartographie humanitaire et de développement, analyse spatiale des interventions, cartographie des besoins, visualisation des déplacements de population et des zones de conflit.</div>
+        <div class="domain-tags"><span class="dtag">QGIS</span><span class="dtag">ArcMap</span><span class="dtag">Python (geopandas)</span><span class="dtag">Leaflet.js</span><span class="dtag">GeoJSON</span></div>
+      </div>
+      <div class="domain-card dc-coral">
+        <div class="domain-icon">🤖</div>
+        <div class="domain-name">Machine Learning</div>
+        <div class="domain-desc">Segmentation clients (K-Means), prédiction de churn (Random Forest, AUC 0.941), détection d'anomalies (Isolation Forest), NLP et reconnaissance vocale (TensorFlow, data augmentation).</div>
+        <div class="domain-tags"><span class="dtag">scikit-learn</span><span class="dtag">TensorFlow</span><span class="dtag">pandas</span><span class="dtag">K-Means</span><span class="dtag">Random Forest</span></div>
+      </div>
+      <div class="domain-card dc-amber">
+        <div class="domain-icon">📊</div>
+        <div class="domain-name">Visualisation & BI</div>
+        <div class="domain-desc">Dashboards interactifs Power BI (52 mesures DAX, RLS), ggplot2, seaborn, matplotlib. Tableaux de bord adoptés par OCHA Burkina Faso pour la planification opérationnelle.</div>
+        <div class="domain-tags"><span class="dtag">Power BI (DAX)</span><span class="dtag">ggplot2</span><span class="dtag">seaborn</span><span class="dtag">matplotlib</span><span class="dtag">Tableau</span></div>
+      </div>
+      <div class="domain-card dc-teal">
+        <div class="domain-icon">🔄</div>
+        <div class="domain-name">ETL & Qualité des données</div>
+        <div class="domain-desc">Pipelines ETL Python multi-sources (API REST, Excel, CSV). DQA/RDQA systématique. Nettoyage, déduplication, validation, masquage PII. 26 tests unitaires passés en production.</div>
+        <div class="domain-tags"><span class="dtag">Python (pandas)</span><span class="dtag">SQL</span><span class="dtag">Power Query</span><span class="dtag">DQA</span><span class="dtag">pytest</span></div>
+      </div>
+      <div class="domain-card dc-coral">
+        <div class="domain-icon">📡</div>
+        <div class="domain-name">Enquêtes & données terrain</div>
+        <div class="domain-desc">Conception d'enquêtes SMART, analyse de données d'enquêtes complexes, échantillonnage stratifié, analyse des biais, visualisation des résultats pour restitution participative.</div>
+        <div class="domain-tags"><span class="dtag">KoboToolbox</span><span class="dtag">ODK</span><span class="dtag">CommCare</span><span class="dtag">SMART sampling</span><span class="dtag">NEAT+</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="wrap">
+    <div class="sec-eyebrow">Portfolio GitHub</div>
+    <div class="sec-title">Projets data analytics</div>
+    <div class="proj-list">
+
+      <div class="proj-card">
+        <div class="pn">06</div>
+        <div>
+          <div class="ph"><div class="pt">Telecom CDR Analysis — Machine Learning Pipeline complet</div><span class="pb pb-ok">✓ AUC 0.941</span></div>
+          <p class="pd">Pipeline ML complet sur 8000 CDR télécom (Burkina Faso). Feature engineering (26 variables) : voice/data ratio, mobility score, intl_ratio, weekend_ratio. K-Means segmentation 4 clusters. Random Forest churn : AUC-ROC 0.941, F1 0.916, CV AUC 0.943 ±0.025. Isolation Forest anomaly detection 3%. 7 figures publication-quality. 38 tests unitaires passés.</p>
+          <div class="ptags"><span class="ptag">Python</span><span class="ptag">scikit-learn</span><span class="ptag">K-Means</span><span class="ptag">Random Forest</span><span class="ptag">Isolation Forest</span><span class="ptag">pandas</span><span class="ptag">seaborn</span></div>
+          <div class="plr"><span class="pll">GitHub →</span><input class="pli" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p6-telecom-ml" /></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="pn">03</div>
+        <div>
+          <div class="ph"><div class="pt">MEAL Dashboard R/Python — Analyse statistique & visualisation</div><span class="pb pb-ok">✓ 13 FIGURES</span></div>
+          <p class="pd">Analyse MEAL complète avec R (tidyverse, ggplot2, broom) + Python (matplotlib, seaborn). 4 datasets : 480 indicateurs, 1200 bénéficiaires, 800 dépistages nutrition (MUAC/WHO), 400 feedbacks. Tests statistiques : Chi² (Genre×Vulnérabilité), ANOVA (MUAC~Pays), Régression (MUAC~Âge), Kruskal-Wallis — tous p&lt;0.05. Achievement moyen 78.3%, SAM 30.9%.</p>
+          <div class="ptags"><span class="ptag">R</span><span class="ptag">tidyverse</span><span class="ptag">ggplot2</span><span class="ptag">broom</span><span class="ptag">Python</span><span class="ptag">matplotlib</span></div>
+          <div class="plr"><span class="pll">GitHub →</span><input class="pli" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p3-meal-r" /></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="pn">02</div>
+        <div>
+          <div class="ph"><div class="pt">Python ETL Pipeline — 3 sources, DQA, tests unitaires</div><span class="pb pb-ok">✓ 26/26 TESTS</span></div>
+          <p class="pd">Pipeline ETL complet Python ingérant 3 sources hétérogènes (KoboToolbox API REST, SharePoint Excel, CommCare CSV). Transformation complète : DQA (MUAC WHO, sentinelles -999), déduplication UUID, PII masking, imputation médiane. Chargement : SQLite + Excel + JSON + Parquet. 26 tests unitaires 26/26 passés. Résultats : 985 bruts → 583 propres.</p>
+          <div class="ptags"><span class="ptag">Python</span><span class="ptag">pandas</span><span class="ptag">SQLite</span><span class="ptag">Parquet</span><span class="ptag">API REST</span><span class="ptag">pytest</span></div>
+          <div class="plr"><span class="pll">GitHub →</span><input class="pli" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p2-python-etl" /></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="pn">01</div>
+        <div>
+          <div class="ph"><div class="pt">Power BI Humanitarian KPI Tracker — 52 mesures DAX</div><span class="pb pb-ok">✓ COMPLET</span></div>
+          <p class="pd">Tableau de bord Power BI humanitaire multi-pays. 52 mesures DAX (achievement rate, SAM Emergency Flag, budget utilisation, donor RLS, YoY growth, MoM change). 5 datasets générés (800 bénéficiaires, 300 activités, 80 flux financement, 150 incidents, dimension date 731 jours). 6 pages dashboard. Modélisation en étoile, DirectQuery/Import, Power Query M multi-sources.</p>
+          <div class="ptags"><span class="ptag">Power BI</span><span class="ptag">DAX</span><span class="ptag">Power Query</span><span class="ptag">RLS</span><span class="ptag">Star schema</span><span class="ptag">Excel</span></div>
+          <div class="plr"><span class="pll">GitHub →</span><input class="pli" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p1-powerbi" /></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="pn">04</div>
+        <div>
+          <div class="ph"><div class="pt">GIS Story Map — Analyse géospatiale humanitaire Sahel</div><span class="pb pb-ok">✓ INTERACTIVE</span></div>
+          <p class="pd">Application cartographique interactive Leaflet.js (93 KB). Analyse géospatiale des besoins humanitaires : 3.27M IDPs, choroplèthe need score, 180 incidents sécurité, 120 sites de réponse, 30 flux de déplacement. Clustering géographique pour priorisation des interventions. Sidebar 3 onglets, basemap switcher (Dark/Satellite/OSM). Déployable GitHub Pages.</p>
+          <div class="ptags"><span class="ptag">Python (geopandas)</span><span class="ptag">QGIS</span><span class="ptag">Leaflet.js</span><span class="ptag">GeoJSON</span><span class="ptag">Spatial analysis</span></div>
+          <div class="plr"><span class="pll">GitHub →</span><input class="pli" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p4-gis" /></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="pn">08</div>
+        <div>
+          <div class="ph"><div class="pt">Dioula NLP — Reconnaissance vocale, data augmentation</div><span class="pb pb-acm">★ ACM NLPIR 2023</span></div>
+          <p class="pd">Modèle de reconnaissance vocale pour le Dioula. Feature extraction audio, data augmentation (bruit gaussien, pitch shifting, time stretching), architecture CNN/LSTM TensorFlow. Précision 51%→96%. Analyse des erreurs, courbes d'apprentissage, matrices de confusion. Publié ACM NLPIR 2023, pp.111-118, DOI: 10.1145/3639233.3639345. Cité Springer 2025.</p>
+          <div class="ptags"><span class="ptag">Python</span><span class="ptag">TensorFlow</span><span class="ptag">NLP</span><span class="ptag">Data Augmentation</span><span class="ptag">Audio ML</span><span class="ptag">ACM</span></div>
+          <div class="plr"><span class="pll">DOI →</span><input class="pli" type="text" placeholder="https://doi.org/10.1145/3639233.3639345" /></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXP -->
+<section id="exp">
+  <div class="wrap">
+    <div class="sec-eyebrow">Parcours</div>
+    <div class="sec-title">Expérience data analysis</div>
+    <div class="exp-timeline">
+      <div class="ei">
+        <div><div class="ed">Juil. 2025 → Auj.</div><div class="eo">AUXFIN Burkina Faso</div></div>
+        <div>
+          <div class="et">Data Manager / Senior Data Analyst</div>
+          <div class="edesc">Analyse des performances opérationnelles (5 projets USAID/UNICEF). Pipelines ETL Python automatisés. 5 dashboards Power BI (DAX avancé, RLS). APIs REST (KoboToolbox v2, SharePoint). DQA/RDQA systématique. Rapports analytiques pour la prise de décision.</div>
+          <span class="ekpi">–40% temps de reporting · 5 dashboards en production</span>
+        </div>
+      </div>
+      <div class="ei">
+        <div><div class="ed">Juil. 2024 → Juin 2025</div><div class="eo">SPONG — UNICEF/OCHA</div></div>
+        <div>
+          <div class="et">Information Manager / Data Analyst</div>
+          <div class="edesc">Analyse multisectorielle de 290+ partenaires. Dashboards SQL/Power BI adoptés par OCHA BF. Cartographie géospatiale QGIS des zones de conflit et déplacement. Analyses des incidents sécuritaires. Formation de 40+ agents. Classification des zones d'accès humanitaire.</div>
+          <span class="ekpi">Dashboards OCHA BF · 290+ partenaires · Cartographie conflits</span>
+        </div>
+      </div>
+      <div class="ei">
+        <div><div class="ed">Oct. 2023 → Juin 2024</div><div class="eo">IRC — Burkina Faso</div></div>
+        <div>
+          <div class="et">MEAL Assistant / Data Analyst (NORAD, GFFO, BHA)</div>
+          <div class="edesc">Analyse statistique (R, SPSS, STATA) pour 3 projets multisectoriels. Enquêtes SMART en zones rouges. Visualisations géospatiales (QGIS, ArcMap). DQA/RDQA. Rapports bailleurs NORAD, GFFO, BHA. Formation de 40+ agents sur les pratiques d'analyse de données.</div>
+          <span class="ekpi">3 projets simultanés · 40+ agents formés</span>
+        </div>
+      </div>
+      <div class="ei">
+        <div><div class="ed">Fév. 2021 → Nov. 2022</div><div class="eo">CAEFC</div></div>
+        <div>
+          <div class="et">Consultant Junior Statistique-Informatique</div>
+          <div class="edesc">Conception et déploiement d'enquêtes d'évaluation d'impact. Analyse statistique (STATA, Tableau, Excel). Développement de bases de données MS Access/SQL. Formation aux outils de monitoring.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="formation">
+  <div class="wrap">
+    <div class="sec-eyebrow">Formation & recherche</div>
+    <div class="sec-title">Diplômes & publication</div>
+    <div class="two-col">
+      <div class="icard">
+        <div class="icard-lbl">Diplômes</div>
+        <h3>Master — Systèmes d'Information & Aide à la Décision</h3>
+        <p>ESI — Université NAZI BONI · Burkina Faso<br><em>Data Analytics · BI · Économétrie · Modélisation</em></p>
+        <br>
+        <h3>Licence — Statistique & Informatique Appliquée à l'Économie</h3>
+        <p>CUP/K, Kaya · Burkina Faso</p>
+      </div>
+      <div class="icard">
+        <div class="icard-lbl">Publication peer-reviewed</div>
+        <h3>Deploying a Speech Recognition Model for Under-Resourced Languages</h3>
+        <p>
+          <strong>Nabaloum E.</strong> et al.<br>
+          <em>ACM NLPIR 2023</em> · pp.111-118<br>
+          DOI: 10.1145/3639233.3639345<br>
+          Précision 51%→96% · Data augmentation · Dioula NLP<br>
+          <strong style="color:var(--amber)">Cité : Traoré G. et al. — Springer (2025)</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-eyebrow">Me contacter</div>
+    <div class="sec-title">Contact</div>
+    <div class="cg">
+      <div class="ci"><div class="ci-lbl">Email</div><div class="ci-val"><a href="mailto:emi.nabaloum@gmail.com">emi.nabaloum@gmail.com</a></div></div>
+      <div class="ci"><div class="ci-lbl">Téléphone</div><div class="ci-val">+226 67 07 82 76</div></div>
+      <div class="ci"><div class="ci-lbl">WhatsApp</div><div class="ci-val">+226 61 54 19 74</div></div>
+      <div class="ci"><div class="ci-lbl">Localisation</div><div class="ci-val">Ouagadougou, BF</div></div>
+      <div class="ci"><div class="ci-lbl">GitHub</div><div class="ci-val"><a href="https://github.com/nabaloum-emile">github.com/nabaloum-emile</a></div></div>
+      <div class="ci"><div class="ci-lbl">Disponibilité</div><div class="ci-val" style="color:var(--teal)">Immédiate — Remote / Terrain</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>NABALOUM Emile — <span>Data Analyst Portfolio</span> — emi.nabaloum@gmail.com</p>
+    <p style="margin-top:6px;opacity:.5;font-size:10px">AUC 0.941 · 26/26 Tests · ACM NLPIR 2023 · 5+ ans terrain Sahel</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NABALOUM Emile — ICT4D / ICT Specialist Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0C0F1A;
+  --mid: #141825;
+  --card: #1A1F30;
+  --purple: #6C47FF;
+  --purple-lt: #9A7CFF;
+  --cyan: #00D4FF;
+  --cyan-lt: #66E5FF;
+  --orange: #FF7A00;
+  --orange-lt: #FFB266;
+  --green: #00CC88;
+  --white: #E8EDF5;
+  --gray: #7A8599;
+  --border: rgba(108,71,255,0.15);
+  --border2: rgba(0,212,255,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:'Barlow',sans-serif;line-height:1.65;overflow-x:hidden;}
+
+/* ── GEOMETRIC BG ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 80% 10%, rgba(108,71,255,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 10% 90%, rgba(0,212,255,0.06) 0%, transparent 60%);
+}
+
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 28px;}
+
+/* ── HERO ── */
+.hero{padding:0;display:grid;grid-template-columns:1fr 1fr;min-height:520px;}
+@media(max-width:700px){.hero{grid-template-columns:1fr;}}
+.hero-left{
+  background:linear-gradient(135deg,#1A1F30 0%,#0C0F1A 100%);
+  border-right:1px solid var(--border);
+  padding:72px 48px 60px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-left::before{
+  content:'ICT4D';
+  position:absolute;bottom:-20px;right:-10px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:120px;font-weight:900;
+  color:rgba(108,71,255,0.05);
+  line-height:1;white-space:nowrap;
+}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;}
+.badge-dot{width:10px;height:10px;background:var(--cyan);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.badge-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:2px;text-transform:uppercase;}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(52px,7vw,88px);font-weight:900;line-height:.95;letter-spacing:-1px;margin-bottom:16px;text-transform:uppercase;}
+.hero h1 .n1{color:var(--white);}
+.hero h1 .n2{color:var(--purple-lt);}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:600;color:var(--cyan);text-transform:uppercase;letter-spacing:2px;margin-bottom:20px;}
+.hero-bio{font-size:14.5px;color:var(--gray);line-height:1.75;max-width:440px;}
+
+.hero-right{
+  background:var(--mid);
+  padding:60px 40px;
+  display:flex;flex-direction:column;gap:20px;
+}
+.hero-right .contact-row{display:flex;flex-direction:column;gap:12px;}
+.contact-line{display:flex;align-items:center;gap:14px;padding:12px 16px;background:rgba(108,71,255,0.07);border:1px solid var(--border);border-radius:4px;}
+.contact-line .lbl{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--purple-lt);text-transform:uppercase;letter-spacing:1px;min-width:80px;}
+.contact-line .val{font-size:13px;color:var(--white);}
+.contact-line .val a{color:var(--cyan);text-decoration:none;}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.kpi-box{background:rgba(108,71,255,0.06);border:1px solid var(--border);border-radius:4px;padding:16px;text-align:center;}
+.kpi-box .kv{font-family:'Barlow Condensed',sans-serif;font-size:38px;font-weight:900;line-height:1;margin-bottom:4px;}
+.kv-purple{color:var(--purple-lt);}
+.kv-cyan{color:var(--cyan);}
+.kv-orange{color:var(--orange-lt);}
+.kv-green{color:var(--green);}
+.kpi-box .kl{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;}
+
+/* ── NAV ── */
+.nav-bar{background:rgba(12,15,26,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 0;position:sticky;top:0;z-index:100;}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 28px;display:flex;gap:24px;align-items:center;}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;color:var(--white);text-transform:uppercase;letter-spacing:2px;margin-right:auto;}
+.nav-logo span{color:var(--purple-lt);}
+.nav-inner a{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gray);text-decoration:none;letter-spacing:.5px;transition:color .2s;}
+.nav-inner a:hover{color:var(--cyan);}
+
+/* ── SECTION ── */
+section{padding:70px 0;border-bottom:1px solid var(--border);}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--purple-lt);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(30px,4vw,52px);font-weight:900;color:var(--white);text-transform:uppercase;letter-spacing:-0.5px;margin-bottom:48px;}
+.sec-title span{color:var(--purple-lt);}
+
+/* ── ICT STACK ── */
+.stack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+.stack-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:22px;border-left:3px solid transparent;transition:border-color .2s,transform .2s;}
+.stack-card:hover{transform:translateY(-2px);}
+.sc-purple{border-left-color:var(--purple);}
+.sc-cyan{border-left-color:var(--cyan);}
+.sc-orange{border-left-color:var(--orange);}
+.sc-green{border-left-color:var(--green);}
+.stack-cat{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.sc-purple .stack-cat{color:var(--purple-lt);}
+.sc-cyan .stack-cat{color:var(--cyan);}
+.sc-orange .stack-cat{color:var(--orange-lt);}
+.sc-green .stack-cat{color:var(--green);}
+.stack-name{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;color:var(--white);margin-bottom:10px;}
+.stack-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.stag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;padding:3px 8px;border-radius:2px;}
+.sc-purple .stag{color:var(--purple-lt);background:rgba(108,71,255,0.1);border:1px solid rgba(108,71,255,0.15);}
+.sc-cyan .stag{color:var(--cyan-lt);background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.12);}
+.sc-orange .stag{color:var(--orange-lt);background:rgba(255,122,0,0.08);border:1px solid rgba(255,122,0,0.12);}
+.sc-green .stag{color:var(--green);background:rgba(0,204,136,0.07);border:1px solid rgba(0,204,136,0.12);}
+
+/* ── PROJECTS ── */
+.proj-list{display:flex;flex-direction:column;gap:16px;}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:26px 28px 22px;display:grid;grid-template-columns:60px 1fr;gap:20px;transition:border-color .2s;}
+.proj-card:hover{border-color:var(--purple);}
+.pnum{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;color:rgba(108,71,255,0.15);line-height:1;}
+.ph{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;flex-wrap:wrap;}
+.ptitle{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:.3px;flex:1;}
+.pbadge{font-family:'IBM Plex Mono',monospace;font-size:9.5px;padding:4px 10px;border-radius:2px;white-space:nowrap;}
+.b-ok{background:rgba(0,204,136,0.1);color:var(--green);border:1px solid rgba(0,204,136,0.2);}
+.b-acm{background:rgba(255,122,0,0.1);color:var(--orange-lt);border:1px solid rgba(255,122,0,0.2);}
+.pdesc{font-size:13.5px;color:var(--gray);line-height:1.72;margin-bottom:14px;}
+.ptags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;}
+.ptag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--purple-lt);background:rgba(108,71,255,0.08);border:1px solid rgba(108,71,255,0.12);padding:3px 8px;border-radius:2px;}
+.plr{display:flex;align-items:center;gap:10px;}
+.pll{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gray);}
+.pli{flex:1;max-width:420px;background:rgba(108,71,255,0.05);border:1px solid rgba(108,71,255,0.15);border-radius:3px;padding:7px 12px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--cyan);outline:none;}
+.pli::placeholder{color:rgba(0,212,255,0.2);}
+.pli:focus{border-color:var(--cyan);}
+
+/* ── EXP ── */
+.exp-list{display:flex;flex-direction:column;gap:0;}
+.ei{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid rgba(108,71,255,0.1);}
+.ei:last-child{border-bottom:none;}
+.ed{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--cyan);line-height:1.5;}
+.eo{font-size:11px;color:var(--gray);margin-top:4px;font-family:'IBM Plex Mono',monospace;}
+.et{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px;}
+.edesc{font-size:13.5px;color:var(--gray);line-height:1.7;}
+.ekpi{display:inline-block;margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--orange-lt);background:rgba(255,122,0,0.08);border:1px solid rgba(255,122,0,0.15);padding:4px 10px;border-radius:2px;}
+
+/* ── INFO ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:680px){.two-col{grid-template-columns:1fr;}.ei{grid-template-columns:1fr;}}
+.icard{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:24px;}
+.icard-lbl{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--purple-lt);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.icard h3{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--white);text-transform:uppercase;margin-bottom:4px;}
+.icard p{font-size:13px;color:var(--gray);line-height:1.65;}
+
+/* ── CONTACT ── */
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+.ci{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:18px;}
+.ci-lbl{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--purple-lt);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.ci-val{font-size:14px;color:var(--white);}
+.ci-val a{color:var(--cyan);text-decoration:none;}
+
+footer{padding:36px 0;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gray);border-top:1px solid var(--border);}
+footer span{color:var(--purple-lt);}
+</style>
+</head>
+<body>
+
+<div class="hero" style="position:relative;z-index:1;">
+  <div class="hero-left">
+    <div class="badge"><div class="badge-dot"></div><span class="badge-text">Portfolio #4 — ICT4D Specialist</span></div>
+    <h1><span class="n1">NABALOUM</span><br><span class="n2">EMILE</span></h1>
+    <div class="hero-title">ICT4D · Systems Design · Digital Solutions</div>
+    <p class="hero-bio">Spécialiste ICT4D avec 5+ ans d'expérience dans la conception, le déploiement et la maintenance de systèmes d'information numériques pour des programmes humanitaires et de développement au Sahel. Expert dans l'implémentation de solutions digitales adaptées aux contextes à ressources limitées (IRC, USAID, UNICEF, SPONG/OCHA). Publication ACM NLPIR 2023.</p>
+  </div>
+  <div class="hero-right">
+    <div class="contact-row">
+      <div class="contact-line"><span class="lbl">Email</span><span class="val"><a href="mailto:emi.nabaloum@gmail.com">emi.nabaloum@gmail.com</a></span></div>
+      <div class="contact-line"><span class="lbl">Tél.</span><span class="val">+226 67 07 82 76 / 61 54 19 74</span></div>
+      <div class="contact-line"><span class="lbl">Lieu</span><span class="val">Ouagadougou, Burkina Faso</span></div>
+      <div class="contact-line"><span class="lbl">GitHub</span><span class="val"><a href="https://github.com/nabaloum-emile">github.com/nabaloum-emile</a></span></div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kv kv-purple">5+</div><div class="kl">Ans ICT terrain</div></div>
+      <div class="kpi-box"><div class="kv kv-cyan">8</div><div class="kl">Projets portfolio</div></div>
+      <div class="kpi-box"><div class="kv kv-orange">–40%</div><div class="kl">Temps reporting</div></div>
+      <div class="kpi-box"><div class="kv kv-green">7</div><div class="kl">Organisations</div></div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <span class="nav-logo">NABALOUM<span>.E</span></span>
+    <a href="#stack">Stack</a>
+    <a href="#projets">Projets</a>
+    <a href="#exp">Expérience</a>
+    <a href="#formation">Formation</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- STACK ICT -->
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-label">Compétences techniques</div>
+    <div class="sec-title">Stack <span>ICT4D</span></div>
+    <div class="stack-grid">
+      <div class="stack-card sc-purple">
+        <div class="stack-cat">Systèmes d'information</div>
+        <div class="stack-name">MIS & Bases de données</div>
+        <div class="stack-tags"><span class="stag">SQL (PostgreSQL, MySQL, SQLite)</span><span class="stag">MS Access</span><span class="stag">SharePoint</span><span class="stag">MiMOSA-type</span><span class="stag">iGATOR-type</span><span class="stag">CommCare</span></div>
+      </div>
+      <div class="stack-card sc-cyan">
+        <div class="stack-cat">Collecte digitale</div>
+        <div class="stack-name">Outils de collecte terrain</div>
+        <div class="stack-tags"><span class="stag">KoboToolbox</span><span class="stag">ODK/XLSForm</span><span class="stag">CommCare</span><span class="stag">SurveyCTO</span><span class="stag">Fulcrum</span><span class="stag">NetSIGL</span><span class="stag">REV</span></div>
+      </div>
+      <div class="stack-card sc-orange">
+        <div class="stack-cat">Développement & APIs</div>
+        <div class="stack-name">Code & intégration</div>
+        <div class="stack-tags"><span class="stag">Python (pandas, requests)</span><span class="stag">SQL</span><span class="stag">R</span><span class="stag">VBA</span><span class="stag">API REST</span><span class="stag">JSON</span><span class="stag">HTML/CSS</span></div>
+      </div>
+      <div class="stack-card sc-green">
+        <div class="stack-cat">Automatisation</div>
+        <div class="stack-name">Workflows & ETL</div>
+        <div class="stack-tags"><span class="stag">Power Automate</span><span class="stag">Python ETL</span><span class="stag">Excel VBA</span><span class="stag">SharePoint API</span><span class="stag">Scheduled refresh</span></div>
+      </div>
+      <div class="stack-card sc-purple">
+        <div class="stack-cat">BI & Reporting</div>
+        <div class="stack-name">Visualisation & dashboards</div>
+        <div class="stack-tags"><span class="stag">Power BI (DAX, RLS)</span><span class="stag">Power Query</span><span class="stag">QGIS</span><span class="stag">Tableau</span><span class="stag">ggplot2</span><span class="stag">Leaflet.js</span></div>
+      </div>
+      <div class="stack-card sc-cyan">
+        <div class="stack-cat">ICT4D & M365</div>
+        <div class="stack-name">Plateforme Microsoft</div>
+        <div class="stack-tags"><span class="stag">SharePoint Online</span><span class="stag">Teams</span><span class="stag">Power Apps</span><span class="stag">Azure SQL</span><span class="stag">Power BI Service</span><span class="stag">OneDrive</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="wrap">
+    <div class="sec-label">Portfolio GitHub</div>
+    <div class="sec-title">Projets <span>ICT</span></div>
+    <div class="proj-list">
+
+      <div class="proj-card">
+        <div class="pnum">07</div>
+        <div>
+          <div class="ph"><div class="ptitle">M365 Automated Reporting — Power Automate + VBA</div><span class="pbadge b-ok">✓ 11 SECONDES</span></div>
+          <p class="pdesc">Système ICT de reporting automatisé complet M365. 3 flows Power Automate : mensuel (Recurrence → VBA → PDF → Teams → Email), KoboToolbox webhook (SAM alert → SharePoint → Power BI refresh), DQA hebdomadaire. Module Excel VBA 9 étapes : refresh → DQA → KPIs → rapport → charts → PDF → email. Rapport Excel 5 feuilles en 11 secondes. Réduction 40% du cycle de reporting validée en production.</p>
+          <div class="ptags"><span class="ptag">Power Automate</span><span class="ptag">Excel VBA</span><span class="ptag">SharePoint</span><span class="ptag">Outlook</span><span class="ptag">Teams</span><span class="ptag">Power BI Service</span><span class="ptag">KoboToolbox API</span></div>
+          <div class="plr"><span class="pll">GitHub →</span><input class="pli" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p7-m365-automate" /></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="pnum">05</div>
+        <div>
+          <div class="ph"><div class="ptitle">KoboToolbox → Power BI Live Pipeline — XLSForm production</div><span class="pbadge b-ok">✓ 36/36 TESTS</span></div>
+          <p class="pdesc">Solution ICT complète pour la collecte et visualisation des données humanitaires. XLSForm bilingue FR/EN déployable directement sur KoboToolbox (44 champs, 41 choix, calculs automatiques). Connecteur Power Query M Method A (live API REST) + B (local). ETL Python avec DQA automatique. 47 mesures DAX. Configuration comptes utilisateurs et droits d'accès. 36 tests unitaires passés.</p>
+          <div class="ptags"><span class="ptag">KoboToolbox</span><span class="ptag">XLSForm</span><span class="ptag">ODK</span><span class="ptag">Python ETL</span><span class="ptag">Power BI</span><span class="ptag">API REST</span></div>
+          <div class="plr"><span class="pll">GitHub →</span><input class="pli" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p5-kobo-powerbi" /></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="pnum">02</div>
+        <div>
+          <div class="ph"><div class="ptitle">Python ETL Pipeline — Architecture multi-sources</div><span class="pbadge b-ok">✓ 26/26 TESTS</span></div>
+          <p class="pdesc">Pipeline ETL Python production-grade ingérant 3 sources hétérogènes via API REST (KoboToolbox v2), Excel SharePoint et CSV CommCare. Architecture modulaire : Extract → Flatten → DQA → Enrich → Load. Multi-destinations : SQLite, Excel, JSON, CSV, Parquet. Sauvegarde et restauration des bases. Logs horodatés. 26 tests unitaires 26/26 passés. Documentation complète des flux.</p>
+          <div class="ptags"><span class="ptag">Python</span><span class="ptag">pandas</span><span class="ptag">SQLite</span><span class="ptag">API REST</span><span class="ptag">ETL</span><span class="ptag">Architecture</span><span class="ptag">Documentation</span></div>
+          <div class="plr"><span class="pll">GitHub →</span><input class="pli" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p2-python-etl" /></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="pnum">04</div>
+        <div>
+          <div class="ph"><div class="ptitle">GIS Story Map — Cartographie humanitaire Leaflet.js</div><span class="pbadge b-ok">✓ GITHUB PAGES</span></div>
+          <p class="pdesc">Application géospatiale ICT4D déployable sans serveur (HTML 93 KB, GitHub Pages). Interface 3 onglets (Layers, Regions, Legend), basemap switcher (Dark/Satellite/OSM), popups interactifs, hover info-bar. Génération Python des données GeoJSON (geopandas). Adoptable par OCHA pour planification d'urgence. Solution adaptée aux environnements à faible connectivité (offline-ready).</p>
+          <div class="ptags"><span class="ptag">Leaflet.js</span><span class="ptag">GeoJSON</span><span class="ptag">Python (geopandas)</span><span class="ptag">QGIS</span><span class="ptag">HTML/CSS/JS</span><span class="ptag">GitHub Pages</span></div>
+          <div class="plr"><span class="pll">GitHub →</span><input class="pli" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p4-gis" /></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="pnum">08</div>
+        <div>
+          <div class="ph"><div class="ptitle">Dioula NLP — Deep Learning pour langues sous-dotées</div><span class="pbadge b-acm">★ ACM NLPIR 2023</span></div>
+          <p class="pdesc">Recherche ICT4D appliquée : modèle de reconnaissance vocale pour le Dioula (12M locuteurs, Burkina Faso/Côte d'Ivoire). Pipeline complet : collecte audio terrain, preprocessing, data augmentation (bruit, pitch, time stretching), entraînement CNN/LSTM TensorFlow, évaluation. Précision 51%→96%. Publié ACM NLPIR 2023, DOI: 10.1145/3639233.3639345. Cité Springer 2025. Application : systèmes d'information inclusifs pour populations non-alphabétisées.</p>
+          <div class="ptags"><span class="ptag">Python</span><span class="ptag">TensorFlow</span><span class="ptag">NLP</span><span class="ptag">Deep Learning</span><span class="ptag">Audio processing</span><span class="ptag">ICT4D</span></div>
+          <div class="plr"><span class="pll">DOI →</span><input class="pli" type="text" placeholder="https://doi.org/10.1145/3639233.3639345" /></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXP -->
+<section id="exp">
+  <div class="wrap">
+    <div class="sec-label">Parcours</div>
+    <div class="sec-title">Expérience <span>ICT4D</span></div>
+    <div class="exp-list">
+
+      <div class="ei">
+        <div><div class="ed">Juil. 2025 → Auj.</div><div class="eo">AUXFIN BURKINA FASO</div></div>
+        <div>
+          <div class="et">Data & MEL Manager — ICT Lead</div>
+          <div class="edesc">Architecture des systèmes d'information (5 projets USAID/UNICEF). Déploiement et maintenance des outils ICT (KoboToolbox, ODK, CommCare, Power BI). Pipelines ETL Python automatisés (API REST, SharePoint). Gestion des comptes utilisateurs et des droits d'accès. Backup/restore des bases de données. Automatisation M365 (3 flows Power Automate). Formation des équipes sur les outils numériques.</div>
+          <span class="ekpi">–40% temps de reporting · Pipeline 11 secondes · 5 projets</span>
+        </div>
+      </div>
+
+      <div class="ei">
+        <div><div class="ed">Juil. 2024 → Juin 2025</div><div class="eo">SPONG — UNICEF/OCHA</div></div>
+        <div>
+          <div class="et">Information Manager — Systèmes d'information humanitaires</div>
+          <div class="edesc">Conception et maintien des SI humanitaires pour 290+ partenaires. Développement SQL (requêtes, vues, jointures). Dashboards Power BI adoptés par OCHA BF. Cartographie géospatiale QGIS. Coordination inter-agences (OCHA, INSO, GCORR-RRM). Appui à l'IM Working Group. Administration des plateformes de collecte. Formation et support technique.</div>
+          <span class="ekpi">Dashboards OCHA BF · 290+ partenaires · IM Working Group</span>
+        </div>
+      </div>
+
+      <div class="ei">
+        <div><div class="ed">Août–Déc. 2023</div><div class="eo">MINISTÈRE SPORTS / PNVB / UNICEF</div></div>
+        <div>
+          <div class="et">Volontaire — Conception SI & Gestion de l'information</div>
+          <div class="edesc">Développement des outils de suivi-évaluation UNICEF. Conception de solutions numériques personnalisées pour la collecte et l'analyse. Renforcement des capacités de 15 agents sur KoboToolbox. Dashboards Excel pour les directions régionales.</div>
+          <span class="ekpi">15 agents formés · Outils adoptés par DR</span>
+        </div>
+      </div>
+
+      <div class="ei">
+        <div><div class="ed">Oct. 2023 → Juin 2024</div><div class="eo">IRC — INTERNATIONAL RESCUE COMMITTEE</div></div>
+        <div>
+          <div class="et">Assistant MEAL — Information Manager</div>
+          <div class="edesc">Déploiement et harmonisation des outils de collecte ICT (KoboToolbox, ODK, CommCare) sur 3 projets. Gestion quotidienne des systèmes de collecte terrain. DQA/RDQA. Formation de 40+ agents. Bases de données bénéficiaires. Visualisation QGIS/ArcMap.</div>
+          <span class="ekpi">40+ agents formés · 3 systèmes ICT déployés</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="formation">
+  <div class="wrap">
+    <div class="sec-label">Formation & recherche</div>
+    <div class="sec-title">Diplômes & <span>Publication</span></div>
+    <div class="two-col">
+      <div class="icard">
+        <div class="icard-lbl">Diplômes</div>
+        <h3>MASTER — SYSTÈMES D'INFORMATION & AIDE À LA DÉCISION</h3>
+        <p>ESI — Université NAZI BONI · Burkina Faso<br><em>ICT · Data Engineering · BI · Systèmes décisionnels</em></p>
+        <br>
+        <h3>LICENCE — STATISTIQUE & INFORMATIQUE APPLIQUÉE</h3>
+        <p>CUP/K, Kaya · Burkina Faso</p>
+      </div>
+      <div class="icard">
+        <div class="icard-lbl">Publication ACM — Peer-reviewed</div>
+        <h3>SPEECH RECOGNITION FOR UNDER-RESOURCED LANGUAGES</h3>
+        <p style="color:var(--gray);font-size:13px;line-height:1.7;">
+          <strong style="color:var(--white)">Nabaloum E.</strong> et al. — ACM NLPIR 2023, pp.111-118<br>
+          DOI: 10.1145/3639233.3639345<br>
+          NLP · TensorFlow · Data Augmentation · Dioula<br>
+          Précision : 51% → <strong style="color:var(--green)">96%</strong><br>
+          <strong style="color:var(--orange-lt)">Cité : Traoré G. et al. — Springer (2025)</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-label">Me contacter</div>
+    <div class="sec-title">Contact</div>
+    <div class="cg">
+      <div class="ci"><div class="ci-lbl">Email</div><div class="ci-val"><a href="mailto:emi.nabaloum@gmail.com">emi.nabaloum@gmail.com</a></div></div>
+      <div class="ci"><div class="ci-lbl">Téléphone</div><div class="ci-val">+226 67 07 82 76</div></div>
+      <div class="ci"><div class="ci-lbl">WhatsApp</div><div class="ci-val">+226 61 54 19 74</div></div>
+      <div class="ci"><div class="ci-lbl">Localisation</div><div class="ci-val">Ouagadougou, BF</div></div>
+      <div class="ci"><div class="ci-lbl">GitHub</div><div class="ci-val"><a href="https://github.com/nabaloum-emile">github.com/nabaloum-emile</a></div></div>
+      <div class="ci"><div class="ci-lbl">Disponibilité</div><div class="ci-val" style="color:var(--green)">Immédiate — Remote / Terrain</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>NABALOUM Emile — <span>ICT4D Portfolio</span> — emi.nabaloum@gmail.com</p>
+    <p style="margin-top:6px;opacity:.4;font-size:10px">MSc SI · ACM NLPIR 2023 · 5+ ans terrain · IRC · USAID · UNICEF · OCHA</p>
+  </div>
+</footer>
+</body>
+</html>

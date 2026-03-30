@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NABALOUM Emile — MEAL / M&E Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F4EF;
+  --card: #FFFFFF;
+  --dark: #1A2E1A;
+  --forest: #1B4332;
+  --green: #2D6A4F;
+  --green-lt: #52B788;
+  --amber: #B7841A;
+  --amber-lt: #E8A630;
+  --red: #9B2226;
+  --border: rgba(27,67,50,0.12);
+  --text: #2C3E2D;
+  --muted: #6B7E6C;
+  --tag-bg: rgba(45,106,79,0.08);
+  --tag-border: rgba(45,106,79,0.15);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; line-height:1.65; }
+
+.wrap { max-width:1080px; margin:0 auto; padding:0 28px; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--forest);
+  padding: 72px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position: absolute; top:0; right:0;
+  width: 45%; height: 100%;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E") repeat;
+}
+.hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+@media(max-width:700px){ .hero-inner { grid-template-columns:1fr; } }
+.hero-badge {
+  display: inline-block;
+  background: rgba(82,183,136,0.2);
+  border: 1px solid rgba(82,183,136,0.3);
+  color: #52B788;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 900;
+  color: #FFFFFF;
+  line-height: 1.08;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+.hero h1 em { color: var(--green-lt); font-style: normal; }
+.hero .role {
+  font-size: 17px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 24px;
+  font-weight: 300;
+}
+.hero .bio {
+  font-size: 14.5px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.75;
+  max-width: 480px;
+}
+.hero-right {}
+.metric-stack { display: flex; flex-direction: column; gap: 12px; }
+.metric-row {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.metric-row .m-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--green-lt);
+  min-width: 80px;
+  line-height: 1;
+}
+.metric-row .m-lbl { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.4; }
+
+/* ── NAV ── */
+.nav-bar {
+  background: var(--card);
+  border-bottom: 2px solid var(--forest);
+  padding: 14px 0;
+  position: sticky; top:0; z-index:100;
+}
+.nav-inner { max-width:1080px; margin:0 auto; padding:0 28px; display:flex; gap:28px; align-items:center; }
+.nav-logo { font-family:'Playfair Display',serif; font-size:16px; font-weight:700; color:var(--forest); margin-right:auto; }
+.nav-inner a { font-size:13px; color:var(--muted); text-decoration:none; transition:color .2s; }
+.nav-inner a:hover { color:var(--forest); }
+
+/* ── SECTION ── */
+section { padding: 68px 0; border-bottom: 1px solid var(--border); }
+.sec-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--green);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 48px;
+  line-height: 1.2;
+}
+
+/* ── MEAL FRAMEWORK ── */
+.framework-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+@media(max-width:700px){ .framework-grid { grid-template-columns:repeat(2,1fr); } }
+.fw-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 18px;
+  position: relative;
+  overflow: hidden;
+}
+.fw-card::before {
+  content: '';
+  position: absolute; top:0; left:0; right:0;
+  height: 3px;
+}
+.fw-m::before { background: var(--forest); }
+.fw-e::before { background: var(--green); }
+.fw-a::before { background: var(--amber); }
+.fw-l::before { background: var(--red); }
+.fw-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 900;
+  opacity: 0.07;
+  color: var(--dark);
+  position: absolute;
+  right: 12px;
+  bottom: -6px;
+}
+.fw-title { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 8px; }
+.fw-items { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ── TOOLS GRID ── */
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tool-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; }
+.tool-cat { font-family:'DM Mono',monospace; font-size:10px; color:var(--green); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:8px; }
+.tool-name { font-size:14px; font-weight:600; color:var(--dark); margin-bottom:8px; }
+.tool-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.ttag { font-family:'DM Mono',monospace; font-size:10px; color:var(--green); background:var(--tag-bg); border:1px solid var(--tag-border); padding:3px 8px; border-radius:3px; }
+
+/* ── PROJECTS ── */
+.proj-list { display: flex; flex-direction: column; gap: 20px; }
+.proj-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px 28px 22px;
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 20px;
+  transition: box-shadow .2s;
+}
+.proj-item:hover { box-shadow: 0 4px 20px rgba(27,67,50,0.1); }
+.p-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: rgba(27,67,50,0.12);
+  line-height: 1;
+  padding-top: 2px;
+}
+.p-top { display:flex; align-items:flex-start; gap:12px; margin-bottom:10px; flex-wrap:wrap; }
+.p-title { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:var(--dark); flex:1; }
+.p-badge { font-family:'DM Mono',monospace; font-size:10px; padding:4px 10px; border-radius:20px; white-space:nowrap; }
+.badge-done { background:rgba(45,106,79,0.1); color:var(--green); border:1px solid rgba(45,106,79,0.2); }
+.badge-gold { background:rgba(183,132,26,0.1); color:var(--amber); border:1px solid rgba(183,132,26,0.2); }
+.p-desc { font-size:13.5px; color:var(--muted); line-height:1.72; margin-bottom:14px; }
+.p-tech { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+.ptag { font-family:'DM Mono',monospace; font-size:10px; color:var(--green); background:var(--tag-bg); border:1px solid var(--tag-border); padding:3px 9px; border-radius:3px; }
+.p-link-row { display:flex; align-items:center; gap:10px; }
+.p-link-lbl { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); }
+.p-link-input { flex:1; max-width:420px; background:rgba(27,67,50,0.04); border:1px solid rgba(27,67,50,0.12); border-radius:4px; padding:7px 12px; font-family:'DM Mono',monospace; font-size:11px; color:var(--green); outline:none; }
+.p-link-input::placeholder { color:rgba(45,106,79,0.25); }
+.p-link-input:focus { border-color:var(--green); }
+
+/* ── EXPERIENCE ── */
+.timeline { display:flex; flex-direction:column; gap:0; }
+.tl-item { display:grid; grid-template-columns:160px 1fr; gap:24px; padding:26px 0; border-bottom:1px solid var(--border); }
+.tl-item:last-child { border-bottom:none; }
+.tl-date { font-family:'DM Mono',monospace; font-size:11px; color:var(--green); line-height:1.5; padding-top:2px; }
+.tl-org { font-size:11.5px; color:var(--muted); margin-top:4px; }
+.tl-title { font-size:15px; font-weight:600; color:var(--dark); margin-bottom:6px; }
+.tl-desc { font-size:13.5px; color:var(--muted); line-height:1.7; }
+.tl-result { display:inline-block; margin-top:8px; font-family:'DM Mono',monospace; font-size:10px; color:var(--amber); background:rgba(183,132,26,0.08); border:1px solid rgba(183,132,26,0.15); padding:4px 10px; border-radius:3px; }
+
+/* ── INFO CARDS ── */
+.info-2col { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+@media(max-width:680px){ .info-2col { grid-template-columns:1fr; } .tl-item { grid-template-columns:1fr; } }
+.icard { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:24px; }
+.icard-label { font-family:'DM Mono',monospace; font-size:10px; color:var(--green); letter-spacing:2px; text-transform:uppercase; margin-bottom:14px; }
+.icard h3 { font-family:'Playfair Display',serif; font-size:15px; font-weight:700; color:var(--dark); margin-bottom:4px; }
+.icard p { font-size:13px; color:var(--muted); line-height:1.65; }
+
+/* ── CONTACT ── */
+.cg { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+.ci { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:18px; }
+.ci-lbl { font-family:'DM Mono',monospace; font-size:10px; color:var(--green); letter-spacing:1px; text-transform:uppercase; margin-bottom:6px; }
+.ci-val { font-size:14px; color:var(--dark); }
+.ci-val a { color:var(--green); text-decoration:none; }
+
+footer { padding:36px 0; text-align:center; font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); border-top:1px solid var(--border); }
+footer span { color:var(--forest); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">Portfolio #2 — MEAL / M&E Specialist</div>
+        <h1>NABALOUM<br><em>Emile</em></h1>
+        <div class="role">Spécialiste MEAL · Suivi-Évaluation · Redevabilité · Apprentissage</div>
+        <p class="bio">Expert MEAL avec 5+ ans d'expérience dans des programmes humanitaires complexes (IRC, USAID, UNICEF, SPONG/OCHA). Maîtrise des frameworks MEAL complets : conception des outils S&E, DQA/RDQA, indicateurs KPI, enquêtes SMART, visualisation géospatiale et formation d'équipes terrain. Sahel — Burkina Faso, Mali, Niger, Tchad.</p>
+      </div>
+      <div class="hero-right">
+        <div class="metric-stack">
+          <div class="metric-row"><div class="m-val">5+</div><div class="m-lbl">ans d'expérience MEAL terrain</div></div>
+          <div class="metric-row"><div class="m-val">3</div><div class="m-lbl">projets NORAD, GFFO, BHA — simultanés IRC</div></div>
+          <div class="metric-row"><div class="m-val">40+</div><div class="m-lbl">agents formés sur outils S&E</div></div>
+          <div class="metric-row"><div class="m-val">4</div><div class="m-lbl">cycles DQA/RDQA conduits</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <span class="nav-logo">NABALOUM Emile</span>
+    <a href="#framework">Framework MEAL</a>
+    <a href="#outils">Outils</a>
+    <a href="#projets">Projets</a>
+    <a href="#exp">Expérience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- MEAL FRAMEWORK -->
+<section id="framework">
+  <div class="wrap">
+    <div class="sec-eyebrow">Méthodologie</div>
+    <div class="sec-title">Framework MEAL maîtrisé</div>
+    <div class="framework-grid">
+      <div class="fw-card fw-m">
+        <div class="fw-letter">M</div>
+        <div class="fw-title">Monitoring</div>
+        <div class="fw-items">Indicateurs SMART · IPTT harmonisé · Tableaux de bord temps réel · Rapports mensuels/trimestriels · Revues de performance · KoboToolbox · CommCare</div>
+      </div>
+      <div class="fw-card fw-e">
+        <div class="fw-letter">E</div>
+        <div class="fw-title">Évaluation</div>
+        <div class="fw-items">Enquêtes SMART · Analyse de base · Cadres d'évaluation · Théorie du changement · Quasi-expérimental · DID · PSM · Rapports bailleurs</div>
+      </div>
+      <div class="fw-card fw-a">
+        <div class="fw-letter">A</div>
+        <div class="fw-title">Redevabilité</div>
+        <div class="fw-items">Mécanismes de feedback · Gestion des plaintes · Participation communautaire · Standards PSEA · Protection des données PII · Consentement éclairé</div>
+      </div>
+      <div class="fw-card fw-l">
+        <div class="fw-letter">L</div>
+        <div class="fw-title">Apprentissage</div>
+        <div class="fw-items">Capitalisation · Leçons apprises · Ateliers de restitution · Documentation analytique · Adaptation programmatique · Knowledge management</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTILS -->
+<section id="outils">
+  <div class="wrap">
+    <div class="sec-eyebrow">Stack technique</div>
+    <div class="sec-title">Outils & compétences MEAL</div>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-cat">Collecte terrain</div>
+        <div class="tool-name">Outils de collecte digitale</div>
+        <div class="tool-tags"><span class="ttag">KoboToolbox</span><span class="ttag">ODK/XLSForm</span><span class="ttag">CommCare</span><span class="ttag">SurveyCTO</span><span class="ttag">Fulcrum</span><span class="ttag">NEAT+</span></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-cat">Analyse statistique</div>
+        <div class="tool-name">Analyse quantitative</div>
+        <div class="tool-tags"><span class="ttag">STATA</span><span class="ttag">R (tidyverse)</span><span class="ttag">SPSS</span><span class="ttag">Python (pandas)</span><span class="ttag">Excel avancé</span></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-cat">Visualisation</div>
+        <div class="tool-name">Dashboards & rapports</div>
+        <div class="tool-tags"><span class="ttag">Power BI</span><span class="ttag">QGIS</span><span class="ttag">ArcMap</span><span class="ttag">ggplot2</span><span class="ttag">Tableau</span></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-cat">Qualité des données</div>
+        <div class="tool-name">DQA / RDQA</div>
+        <div class="tool-tags"><span class="ttag">Audits DQA</span><span class="ttag">RDQA</span><span class="ttag">Contrôles croisés</span><span class="ttag">Tests de cohérence</span></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-cat">Coordination</div>
+        <div class="tool-name">Clusters & inter-agences</div>
+        <div class="tool-tags"><span class="ttag">OCHA</span><span class="ttag">Clusters humanitaires</span><span class="ttag">GCORR-RRM</span><span class="ttag">INSO</span><span class="ttag">JIAF</span></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-cat">Frameworks</div>
+        <div class="tool-name">Méthodologies</div>
+        <div class="tool-tags"><span class="ttag">LogFrame</span><span class="ttag">RBM/GAR</span><span class="ttag">MSNA</span><span class="ttag">SMART sampling</span><span class="ttag">HNRP</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="wrap">
+    <div class="sec-eyebrow">Portfolio GitHub</div>
+    <div class="sec-title">Projets MEAL — Preuves techniques</div>
+    <div class="proj-list">
+
+      <div class="proj-item">
+        <div class="p-num">03</div>
+        <div>
+          <div class="p-top">
+            <div class="p-title">MEAL Dashboard R/Python — Analyse statistique complète</div>
+            <span class="p-badge badge-done">✓ 13 FIGURES</span>
+          </div>
+          <p class="p-desc">Dashboard MEAL complet simulant un programme humanitaire multi-pays. 4 datasets (480 indicateurs IPTT, 1200 bénéficiaires, 800 dépistages nutrition MUAC/WHO, 400 feedbacks redevabilité). 4 tests statistiques (Chi², ANOVA, Régression linéaire, Kruskal-Wallis, tous p&lt;0.05). 13 figures ggplot2 + matplotlib. KPIs : achievement moyen 78.3%, SAM 30.9%, délai moyen feedback 23.2 jours.</p>
+          <div class="p-tech"><span class="ptag">R (tidyverse, broom)</span><span class="ptag">ggplot2</span><span class="ptag">Python</span><span class="ptag">matplotlib</span><span class="ptag">Tests statistiques</span></div>
+          <div class="p-link-row"><span class="p-link-lbl">GitHub →</span><input class="p-link-input" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p3-meal-r" /></div>
+        </div>
+      </div>
+
+      <div class="proj-item">
+        <div class="p-num">05</div>
+        <div>
+          <div class="p-top">
+            <div class="p-title">KoboToolbox → Power BI — Formulaire nutrition WASH complet</div>
+            <span class="p-badge badge-done">✓ 36/36 TESTS</span>
+          </div>
+          <p class="p-desc">Formulaire KoboToolbox production-ready (XLSForm) — dépistage nutrition + WASH, bilingue FR/EN. Classification automatique SAM/MAM/Normal (MUAC WHO), oedème, score WASH 0-4. Pipeline ETL Python + API REST. Power Query M live. 47 mesures DAX incluant flags d'urgence WHO (SAM&gt;2%). 583 enregistrements propres / 626 bruts.</p>
+          <div class="p-tech"><span class="ptag">KoboToolbox</span><span class="ptag">XLSForm</span><span class="ptag">Python ETL</span><span class="ptag">Power BI DAX</span><span class="ptag">API REST</span></div>
+          <div class="p-link-row"><span class="p-link-lbl">GitHub →</span><input class="p-link-input" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p5-kobo-powerbi" /></div>
+        </div>
+      </div>
+
+      <div class="proj-item">
+        <div class="p-num">01</div>
+        <div>
+          <div class="p-top">
+            <div class="p-title">Power BI Humanitarian KPI Tracker — Monitoring multi-pays</div>
+            <span class="p-badge badge-done">✓ 52 MESURES DAX</span>
+          </div>
+          <p class="p-desc">Tableau de bord Power BI simulant le monitoring d'un programme humanitaire. 52 mesures DAX (KPIs d'achievement, taux SAM/MAM, utilisation budget, redevabilité). 5 datasets (800 bénéficiaires, 300 activités, 80 flux de financement, 150 incidents, dimension date). RLS dynamique par pays/organisation. 6 pages : Overview, Beneficiaries, Performance, Financial, Incidents, Donor.</p>
+          <div class="p-tech"><span class="ptag">Power BI</span><span class="ptag">DAX</span><span class="ptag">Power Query</span><span class="ptag">RLS</span><span class="ptag">Excel</span><span class="ptag">SharePoint</span></div>
+          <div class="p-link-row"><span class="p-link-lbl">GitHub →</span><input class="p-link-input" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p1-powerbi" /></div>
+        </div>
+      </div>
+
+      <div class="proj-item">
+        <div class="p-num">04</div>
+        <div>
+          <div class="p-top">
+            <div class="p-title">GIS Story Map — Cartographie humanitaire Sahel</div>
+            <span class="p-badge badge-done">✓ GITHUB PAGES</span>
+          </div>
+          <p class="p-desc">Application cartographique interactive pour la planification humanitaire au Sahel. Couches : IDPs (3.27M), need score choroplèthe, flux déplacement, 180 incidents sécurité. Cartographie des zones d'intervention, priorisation géographique, analyse contextuelle. Adoptable par OCHA pour planification d'urgence. Données : 5 régions critiques, 20 zones admin.</p>
+          <div class="p-tech"><span class="ptag">QGIS</span><span class="ptag">Python (geopandas)</span><span class="ptag">Leaflet.js</span><span class="ptag">GeoJSON</span><span class="ptag">HTML/CSS</span></div>
+          <div class="p-link-row"><span class="p-link-lbl">GitHub →</span><input class="p-link-input" type="text" placeholder="https://github.com/nabaloum-emile/portfolio-p4-gis" /></div>
+        </div>
+      </div>
+
+      <div class="proj-item">
+        <div class="p-num">08</div>
+        <div>
+          <div class="p-top">
+            <div class="p-title">Dioula Speech Recognition — NLP pour langues sous-dotées</div>
+            <span class="p-badge badge-gold">★ ACM NLPIR 2023</span>
+          </div>
+          <p class="p-desc">Recherche appliquée sur la reconnaissance vocale pour le Dioula (langue de 12M locuteurs, Burkina Faso/Côte d'Ivoire). Précision 51%→96% via data augmentation (bruit, pitch, time stretching). Publié ACM NLPIR 2023, pp.111-118, DOI: 10.1145/3639233.3639345. Cité : Traoré G. et al. (Springer, 2025). Pertinent pour les systèmes de feedback communautaires inclusifs.</p>
+          <div class="p-tech"><span class="ptag">NLP</span><span class="ptag">Python</span><span class="ptag">TensorFlow</span><span class="ptag">Data Augmentation</span><span class="ptag">ACM</span></div>
+          <div class="p-link-row"><span class="p-link-lbl">DOI →</span><input class="p-link-input" type="text" placeholder="https://doi.org/10.1145/3639233.3639345" /></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="exp">
+  <div class="wrap">
+    <div class="sec-eyebrow">Parcours terrain</div>
+    <div class="sec-title">Expérience MEAL & M&E</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div><div class="tl-date">Juil. 2025 → Auj.</div><div class="tl-org">AUXFIN Burkina Faso</div></div>
+        <div>
+          <div class="tl-title">Data & MEL Manager</div>
+          <div class="tl-desc">Conception et maintien des systèmes MEAL pour 5 projets USAID/UNICEF. Mise en place des plans MEAL, IPTT harmonisés. Automatisation du reporting (Power Automate, Python). DQA/RDQA systématique. Formation et accompagnement des équipes sur les outils de collecte et d'analyse.</div>
+          <span class="tl-result">–40% temps de reporting · 5 projets simultanés</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div><div class="tl-date">Juil. 2024 → Juin 2025</div><div class="tl-org">SPONG — UNICEF/OCHA</div></div>
+        <div>
+          <div class="tl-title">Information Manager — Coordination humanitaire</div>
+          <div class="tl-desc">Coordination MEAL de 290+ partenaires multisectoriels. Membre actif des groupes OCHA, INSO, GCORR-RRM. Analyse des incidents sécuritaires et classification des zones d'accès. Cartographie QGIS des interventions. Appui à la planification d'urgence (PDI sites). Audits qualité et formation des partenaires.</div>
+          <span class="tl-result">Dashboards adoptés par OCHA BF · 290+ partenaires</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div><div class="tl-date">Déc. 2024 → Févr. 2025</div><div class="tl-org">MSI / USAID — Sahel MRCS</div></div>
+        <div>
+          <div class="tl-title">Spécialiste MEAL — Third Party Monitoring (TPM)</div>
+          <div class="tl-desc">Monitoring tiers de 3 programmes USAID (PSM, ISH, PREPARE). Conception de méthodologies d'échantillonnage SMART pour des zones à accès limité (zones rouges). Animation de 4 ateliers de formation MEAL pour DR et structures sanitaires. Analyses trimestrielles de conformité bailleurs.</div>
+          <span class="tl-result">4 ateliers MEAL · 3 programmes USAID</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div><div class="tl-date">Oct. 2023 → Juin 2024</div><div class="tl-org">IRC — International Rescue Committee</div></div>
+        <div>
+          <div class="tl-title">Assistant MEAL (NORAD, GFFO, BHA)</div>
+          <div class="tl-desc">Conception et harmonisation des outils S&E sur 3 projets multisectoriels (Nutrition/Moyens d'existence, Santé/Protection/ERD, Assistance humanitaire). Plans MEAL, PMT, IOV. Déploiement et harmonisation des outils KoboToolbox/CommCare. DQA/RDQA trimestriels. Formation de 40+ agents terrain et partenaires. Enquêtes SMART en zones rouges. Visualisation géospatiale (QGIS, ArcMap).</div>
+          <span class="tl-result">40+ agents formés · 3 projets simultanés NORAD/GFFO/BHA</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & PUB -->
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">Formation & recherche</div>
+    <div class="sec-title">Diplômes & Certifications</div>
+    <div class="info-2col">
+      <div class="icard">
+        <div class="icard-label">Diplômes</div>
+        <h3>Master — Systèmes d'Information & Aide à la Décision</h3>
+        <p>ESI — Université NAZI BONI, Burkina Faso<br><em>Data Analytics · BI · Décisionnel · Statistiques</em></p>
+        <br>
+        <h3>Licence — Statistique & Informatique Appliquée</h3>
+        <p>CUP/K, Kaya, Burkina Faso</p>
+      </div>
+      <div class="icard">
+        <div class="icard-label">Certifications MEAL</div>
+        <p style="line-height:2;font-size:13px;color:var(--muted);">
+          ✓ Suivi-Évaluation / GAR — Save the Children<br>
+          ✓ Communication d'urgence & sécurité terrain — IRC<br>
+          ✓ Project Management & Gender Integration — Learning Pool<br>
+          ✓ Gestion Axée sur les Résultats (GAR)<br>
+          ✓ Négociation humanitaire — CCHN / SPONG (2025)<br>
+          ✓ Formateur certifié — Sensibilisation EEI
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-eyebrow">Me contacter</div>
+    <div class="sec-title">Contact</div>
+    <div class="cg">
+      <div class="ci"><div class="ci-lbl">Email</div><div class="ci-val"><a href="mailto:emi.nabaloum@gmail.com">emi.nabaloum@gmail.com</a></div></div>
+      <div class="ci"><div class="ci-lbl">Téléphone</div><div class="ci-val">+226 67 07 82 76</div></div>
+      <div class="ci"><div class="ci-lbl">WhatsApp</div><div class="ci-val">+226 61 54 19 74</div></div>
+      <div class="ci"><div class="ci-lbl">Localisation</div><div class="ci-val">Ouagadougou, Burkina Faso</div></div>
+      <div class="ci"><div class="ci-lbl">GitHub</div><div class="ci-val"><a href="https://github.com/nabaloum-emile">github.com/nabaloum-emile</a></div></div>
+      <div class="ci"><div class="ci-lbl">Disponibilité</div><div class="ci-val" style="color:var(--green)">Immédiate — Sahel / Remote</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>NABALOUM Emile — <span>MEAL / M&E Portfolio</span> — emi.nabaloum@gmail.com</p>
+    <p style="margin-top:6px;opacity:.5;font-size:10px">IRC · USAID · UNICEF · SPONG/OCHA · ACM NLPIR 2023 · Ouagadougou, BF</p>
+  </div>
+</footer>
+</body>
+</html>
